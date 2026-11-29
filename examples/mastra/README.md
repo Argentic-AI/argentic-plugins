@@ -22,7 +22,6 @@ cd argentic-plugins/examples/mastra
    export MODEL_KEY=...                       # your provider's key
    export ARGENTIC_MODEL_PROVIDER=openai       # or ARGENTIC_MODEL_BASE_URL=https://... (any OpenAI-compatible endpoint)
    export ARGENTIC_MODEL_ID=...
-   export ARGENTIC_PRICE_IN=0.25 ARGENTIC_PRICE_OUT=2  # dollars per million tokens
    ```
 
    fish:
@@ -32,8 +31,6 @@ cd argentic-plugins/examples/mastra
    set -x MODEL_KEY ...
    set -x ARGENTIC_MODEL_PROVIDER openai
    set -x ARGENTIC_MODEL_ID ...
-   set -x ARGENTIC_PRICE_IN 0.25
-   set -x ARGENTIC_PRICE_OUT 2
    ```
 
 4. Install (Node 22+):
@@ -64,7 +61,7 @@ Use `npm start -- --fresh` to start over with a new agent.
 
 ## Other models
 
-You always name the model: `ARGENTIC_MODEL_ID`, `ARGENTIC_PRICE_IN` and `ARGENTIC_PRICE_OUT`, plus `ARGENTIC_MODEL_PROVIDER` (a named endpoint) or `ARGENTIC_MODEL_BASE_URL` (any public https OpenAI-compatible endpoint). Put your provider's key in `MODEL_KEY`.
+You always name the model: `ARGENTIC_MODEL_ID`, plus `ARGENTIC_MODEL_PROVIDER` (a named endpoint) or `ARGENTIC_MODEL_BASE_URL` (any public https OpenAI-compatible endpoint). Put your provider's key in `MODEL_KEY`.
 
 ## Tests
 

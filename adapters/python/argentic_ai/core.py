@@ -35,10 +35,11 @@ TIMEOUT = 300.0  # seconds a socket may stay silent: a wake can run a long time,
 
 class ModelSpec(TypedDict, total=False):
     """The model a wake runs on. Give `provider` (a named endpoint) or `base_url` (any public https
-    OpenAI-compatible endpoint on port 443), not both, plus `id` and `prices` (dollars per million
-    tokens, under `in` and `out`). Leave `prices` out only for a model the API has its own price for
-    (today, Anthropic's models on Anthropic's API); any other model is refused with `prices_required`
-    until you send them. A free model declares 0 and 0."""
+    OpenAI-compatible endpoint on port 443), not both, plus `id`. `prices` (dollars per million
+    tokens, under `in` and `out`) is optional: only a spend limit counts dollars. With `limits.max_usd`
+    (or a limit your organization set) the call needs prices, yours or, for Anthropic's models on
+    Anthropic's API, the list's, and is refused with `prices_required` without them. A call with no limit
+    needs none. A free model declares 0 and 0."""
 
     provider: str
     base_url: str
@@ -108,7 +109,7 @@ def hint_for(e: BaseException) -> str | None:
     if code == "bad_model":
         return "The model was refused. Check the provider name and the model id you gave: ARGENTIC_MODEL_PROVIDER or ARGENTIC_MODEL_BASE_URL, and ARGENTIC_MODEL_ID." + said
     if code == "prices_required":
-        return "Argentic has no price for this model, and it does not guess one. Set ARGENTIC_PRICE_IN and ARGENTIC_PRICE_OUT to its prices in dollars per million tokens, or give prices in the model you pass. A free model is 0 and 0."
+        return "A spend limit (limits.max_usd, or one your organization set) counts dollars, so Argentic needs this model's prices, and it does not guess them. Set ARGENTIC_PRICE_IN and ARGENTIC_PRICE_OUT to its prices in dollars per million tokens, or give prices in the model you pass (a free model is 0 and 0), or take the limit off: a call with no limit needs no prices."
     if code == "idempotency_key_reused":
         return "This run id (the idempotency key) was already used for a different request. To retry, send the same request again. For a new event, or after changing the request, use a new run id."
     if code == "history_resent":
@@ -143,11 +144,11 @@ class WakeResponse:
 
 def model_from_env(env: Mapping[str, str] | None = None) -> ModelSpec:
     """The model from ARGENTIC_MODEL_ID plus ARGENTIC_MODEL_PROVIDER (a named endpoint) or
-    ARGENTIC_MODEL_BASE_URL (any public https OpenAI-compatible endpoint), and the prices in
-    ARGENTIC_PRICE_IN and ARGENTIC_PRICE_OUT (dollars per million tokens).
+    ARGENTIC_MODEL_BASE_URL (any public https OpenAI-compatible endpoint), and, optionally, the prices in
+    ARGENTIC_PRICE_IN and ARGENTIC_PRICE_OUT (dollars per million tokens; only a spend limit needs them).
     There is no default model: without ARGENTIC_MODEL_ID and one of the two it raises ValueError.
     A price is never guessed either: with neither price set the model carries no `prices` (the API then
-    uses its own price if it has one for that model and refuses the call if it does not), and one price
+    uses its own price if it has one for that model, and refuses the call only if a spend limit needs one), and one price
     without the other, or a price that is not a number, raises ValueError. A free model sets both to 0.
     ARGENTIC_BASE_URL is Argentic's own API, not the model's."""
     e = os.environ if env is None else env
@@ -684,7 +685,7 @@ def run(
     agent may put a time on a plan; send it on every run of that agent. `ledger_path` is where finished actions are
     kept across a restart; leave it out and they are kept in memory for this call only, so make handlers safe to repeat.
 
-    `model` is required: name yours (`{"provider": ...}` or `{"base_url": ...}`, `id`, `prices`); there is no default. Hooks: `on_wake_start(step)` just before each wake is sent (the first answer can
+    `model` is required: name yours (`{"provider": ...}` or `{"base_url": ...}`, and `id`; `prices` only if a spend limit applies); there is no default. Hooks: `on_wake_start(step)` just before each wake is sent (the first answer can
     take several seconds), `on_wake(step, wake_id, status, replayed)` after each answer, where `replayed` means the
     API sent back its stored answer or the ledger kept a stopped one, and `on_action(seq, tool, result, fresh)` for
     every action, `fresh` being False for one the ledger says already finished, which is not run again.
