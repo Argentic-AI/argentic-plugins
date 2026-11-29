@@ -35,8 +35,7 @@ USAGE = """Usage: argentic-ai demo [--fresh] [--kill-after N]
 
 Needs ARGENTIC_API_KEY (from https://getargentic.com/platform), MODEL_KEY (your model
 provider's key) and your model: ARGENTIC_MODEL_ID plus ARGENTIC_MODEL_PROVIDER (a named
-endpoint) or ARGENTIC_MODEL_BASE_URL (any public https OpenAI-compatible endpoint), and
-ARGENTIC_PRICE_IN / ARGENTIC_PRICE_OUT in dollars per million tokens."""
+endpoint) or ARGENTIC_MODEL_BASE_URL (any public https OpenAI-compatible endpoint)."""
 
 TOOL_NAMES = ("refund_order", "send_email", "close_ticket")
 

@@ -15,18 +15,18 @@ export interface ModelSpec {
   base_url?: string
   id: string
   /**
-   * Dollars per million tokens. `cache_hit` is what a cached input token costs, if your provider has a cache price. Leave `prices` out only
-   * for a model the API has its own price for (today, Anthropic's models on Anthropic's API); any other model is refused with
-   * `prices_required` until you send them. A free model declares `{ in: 0, out: 0 }`.
+   * Optional. Dollars per million tokens, `cache_hit` being what a cached input token costs if your provider has a cache price. Only a spend
+   * limit counts dollars: with `limits.max_usd` (or a limit your organization set) the call needs prices, yours or, for Anthropic's models on
+   * Anthropic's API, the list's, and is refused with `prices_required` without them. A call with no limit needs none. A free model declares `{ in: 0, out: 0 }`.
    */
   prices?: { in: number; out: number; cache_hit?: number }
 }
 
 /**
  * The model from `ARGENTIC_MODEL_ID` plus `ARGENTIC_MODEL_PROVIDER` (a named endpoint) or `ARGENTIC_MODEL_BASE_URL` (any public https
- * OpenAI-compatible endpoint), and `ARGENTIC_PRICE_IN` / `ARGENTIC_PRICE_OUT` in dollars per million tokens. There is no default model:
+ * OpenAI-compatible endpoint), and, optionally, `ARGENTIC_PRICE_IN` / `ARGENTIC_PRICE_OUT` in dollars per million tokens (only a spend limit needs them). There is no default model:
  * without `ARGENTIC_MODEL_ID` and one of the two it throws. A price is never guessed either: with neither price set the model carries no
- * `prices` (the API then uses its own price if it has one for that model and refuses the call if it does not), one price without the other
+ * `prices` (the API then uses its own price if it has one for that model, and refuses the call only if a spend limit needs one), one price without the other
  * throws, and so does a price that is not a number. A free model sets both to 0. `ARGENTIC_BASE_URL` is Argentic's own API, not the model's.
  */
 export function modelFromEnv(e: Record<string, string | undefined> = process.env): ModelSpec {
@@ -235,7 +235,7 @@ export function hintFor(e: unknown): string | undefined {
   if (code === 'model_key_rejected') return 'Your model provider refused MODEL_KEY. Check it is a key for the provider in the error.'
   if (code === 'bad_embed_key') return 'The API cannot use EMBED_KEY as sent: EMBED_PROVIDER is cohere (the default) or bedrock, EMBED_REGION goes with bedrock only, and the key has no spaces. Unset EMBED_KEY to recall by words alone.'
   if (code === 'bad_model') return 'The model was refused. Check the provider name and the model id you gave: ARGENTIC_MODEL_PROVIDER or ARGENTIC_MODEL_BASE_URL, and ARGENTIC_MODEL_ID.' + said
-  if (code === 'prices_required') return 'Argentic has no price for this model, and it does not guess one. Set ARGENTIC_PRICE_IN and ARGENTIC_PRICE_OUT to its prices in dollars per million tokens, or give prices in the model you pass. A free model is 0 and 0.'
+  if (code === 'prices_required') return 'A spend limit (limits.max_usd, or one your organization set) counts dollars, so Argentic needs this model\'s prices, and it does not guess them. Set ARGENTIC_PRICE_IN and ARGENTIC_PRICE_OUT to its prices in dollars per million tokens, or give prices in the model you pass (a free model is 0 and 0), or take the limit off: a call with no limit needs no prices.'
   if (code === 'idempotency_key_reused') return 'This run id (the idempotency key) was already used for a different request. To retry, send the same request again. For a new event, or after changing the request, use a new run id.'
   if (code === 'history_resent') return 'Send only the new event. Argentic already holds what this agent said and did, so a task that repeats it is refused.' + said
   if (code === 'bad_request' && said.includes('model.prices')) return 'Prices are numbers, in dollars per million tokens, such as 0.25 (0 for a free model), not text.' + said
@@ -565,7 +565,7 @@ export interface RunOptions {
    * they are kept in memory for this call only (no file is written); then make your tools safe to repeat, with `ctx.idempotencyKey`.
    */
   ledgerPath?: string
-  /** The model to run, named by you: `{ provider | base_url, id, prices }`. There is no default. */
+  /** The model to run, named by you: `{ provider | base_url, id }`, plus `prices` if a spend limit applies. There is no default. */
   model: ModelSpec
   maxSteps?: number
   limits?: WakeBody['limits']

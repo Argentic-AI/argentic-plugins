@@ -22,7 +22,6 @@ cd argentic-plugins/examples/core
    export MODEL_KEY=...                       # your provider's key
    export ARGENTIC_MODEL_PROVIDER=openai       # or ARGENTIC_MODEL_BASE_URL=https://... (any OpenAI-compatible endpoint)
    export ARGENTIC_MODEL_ID=...
-   export ARGENTIC_PRICE_IN=0.25 ARGENTIC_PRICE_OUT=2  # dollars per million tokens
    ```
 
    fish:
@@ -32,8 +31,6 @@ cd argentic-plugins/examples/core
    set -x MODEL_KEY ...
    set -x ARGENTIC_MODEL_PROVIDER openai
    set -x ARGENTIC_MODEL_ID ...
-   set -x ARGENTIC_PRICE_IN 0.25
-   set -x ARGENTIC_PRICE_OUT 2
    ```
 
 4. Install (Node 22+). The only packages are `tsx` and TypeScript, to run the file:

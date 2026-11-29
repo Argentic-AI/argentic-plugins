@@ -12,7 +12,7 @@ if (!apiKey || !modelKey) {
   console.error('Set ARGENTIC_API_KEY and MODEL_KEY first (see .env.example).')
   process.exit(1)
 }
-// There is no default model: you name it (ARGENTIC_MODEL_ID, plus ARGENTIC_MODEL_PROVIDER or ARGENTIC_MODEL_BASE_URL, and the two prices).
+// There is no default model: you name it (ARGENTIC_MODEL_ID, plus ARGENTIC_MODEL_PROVIDER or ARGENTIC_MODEL_BASE_URL, ).
 let model
 try {
   model = modelFromEnv()
