@@ -6,7 +6,7 @@ If your agent runs out of context and gets worse after many tokens, that is the 
 
 This repo holds only manifests, skills, MCP settings and small client adapters. The engine is not in it.
 
-Start with the [prompt below](#ask-your-agent-to-do-it): your assistant integrates your app first. The connector comes after, as an optional dev tool. There is one MCP, `https://getargentic.com/mcp`. You sign in with your Argentic account and pick an organization. Sign-in is CIMD only: there is no client ID or secret to get from Argentic and no API key to paste into the app. The MCP reads your agents' runs and proof and manages API keys, usage and budget. It cannot wake an agent, resume a run or run a model: your own app wakes your agents.
+Start with the [prompt below](#ask-your-agent-to-do-it): your coding agent connects the MCP server, then wires Argentic into your agent's loop. There is one MCP, `https://getargentic.com/mcp`. You sign in with your Argentic account and pick an organization. Sign-in is CIMD only: there is no client ID or secret to get from Argentic and no API key to paste into the app. The MCP reads your agents' runs and proof and manages API keys, usage and budget. It cannot wake an agent, resume a run or run a model: your own app wakes your agents.
 
 ## Try it
 
@@ -78,22 +78,20 @@ Already have tools written for the Vercel AI SDK, Mastra, LangChain / LangGraph,
 
 ## Ask your agent to do it
 
-Paste this into Claude Code, Codex or another coding assistant, in your app's folder. It integrates Argentic into your app first, then offers the connector.
+Set `ARGENTIC_API_KEY` in your environment (make a key in [the dashboard](https://getargentic.com/platform/)), then paste this into Claude Code, Cursor, Codex, Windsurf or any coding agent, in your app's folder. It adds the Argentic MCP server, asks it how to integrate, and moves your agent's loop onto Argentic. Argentic runs your agent, not your coding session. The steps live in the server's `setup_argentic` tool, so they can improve without a new prompt.
 
 ```
-Add Argentic to this app. Read https://getargentic.com/docs/quickstart and follow it for my stack.
+Add Argentic to my app.
 
-Argentic runs the agent loop and keeps the history, so each call sends only the new events (a user message, a tool result), never the whole transcript. Use my Anthropic key as the model key if I have one, since prompt caching is built for Anthropic models.
-
-Put ARGENTIC_API_KEY and my model key in .env. Don't ask me to paste keys into this chat: tell me where each one goes and let me add it. Run one small test call with a spend cap and tell me what it cost.
-
-When that works, ask whether I also want the Argentic connector installed in this assistant. It's optional: it lets you manage my keys, usage and runs from here. If I say yes, follow https://getargentic.com/docs/agents#assistant. Don't install it unless I say yes.
+1. Add the Argentic MCP server to this coding agent, in whichever way this agent adds a remote HTTP MCP server: URL https://api.getargentic.com/mcp, header "Authorization: Bearer" followed by the value of the environment variable ARGENTIC_API_KEY, read from my environment. Never ask me to paste the key here, and never write its value to a file. Exact config for each client: https://getargentic.com/docs/mcp.md
+2. Call the setup_argentic tool.
+3. Follow what it returns.
 ```
 
 ## What is in the plugin
 
 - `argentic` skill: how to build on the API without wasting money or claiming features that do not exist.
-- `argentic-setup` skill: integrates your app first, then offers the connector.
+- `argentic-setup` skill: connects the server, then follows its `setup_argentic` guide to integrate your app.
 - `argentic-quickstart` skill: add Argentic to your own project, with keys in `.env`, and run one small test call.
 - `argentic-status` skill: list your agents and which runs got cut off. Read only.
 - `argentic-fix` skill: find why a run stopped, then tell you what your app should do (resume it, or raise a limit with your say-so).
