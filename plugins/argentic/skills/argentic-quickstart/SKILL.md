@@ -17,7 +17,7 @@ Two keys are involved. The user puts both in place themselves.
 Rules:
 
 - Never write a real key into a file you create. Never print one. Never put one in chat.
-- If `create_api_key` returns a key, do not repeat it. Tell the user to copy it into `.env` (or their secret store) as `ARGENTIC_API_KEY`, and to add `MODEL_KEY` the same way.
+- If `create_api_key` returns a key, first make sure `.env` is git-ignored and not tracked (`git check-ignore .env`, `git ls-files .env`), then write the key to `.env` as `ARGENTIC_API_KEY` with your file-writing tool. Do not print or repeat it and leave it out of your summary. `setup_argentic` has the full steps. The user adds `MODEL_KEY` themselves.
 - In files you write, use placeholders such as `ARGENTIC_API_KEY=` with nothing after it.
 - If `.gitignore` exists and does not list `.env`, add it. If there is no `.gitignore`, create one with `.env`.
 
