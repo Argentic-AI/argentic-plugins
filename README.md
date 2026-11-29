@@ -78,14 +78,16 @@ Already have tools written for the Vercel AI SDK, Mastra, LangChain / LangGraph,
 
 ## Ask your agent to do it
 
-Set `ARGENTIC_API_KEY` in your environment (make a key in [the dashboard](https://getargentic.com/platform/)), then paste this into Claude Code, Cursor, Codex, Windsurf or any coding agent, in your app's folder. It adds the Argentic MCP server, asks it how to integrate, and moves your agent's loop onto Argentic. Argentic runs your agent, not your coding session. The steps live in the server's `setup_argentic` tool, so they can improve without a new prompt.
+Paste this into Claude Code, Codex, Cursor, Windsurf or any coding agent, in your app's folder. It adds the Argentic MCP server and you sign in in your browser. Your agent then makes an API key for the project, writes it to `.env` after making sure that file is git-ignored, and follows the server's `setup_argentic` guide to move your agent's loop onto Argentic. Argentic runs your agent, not your coding session. The steps live in the server, so they can improve without a new prompt. If your agent can't sign in to a remote server, make a key in [the dashboard](https://getargentic.com/platform/) and set `ARGENTIC_API_KEY` in your environment first; the prompt falls back to that.
 
 ```
 Add Argentic to my app.
 
-1. Add the Argentic MCP server to this coding agent, in whichever way this agent adds a remote HTTP MCP server: URL https://api.getargentic.com/mcp, header "Authorization: Bearer" followed by the value of the environment variable ARGENTIC_API_KEY, read from my environment. Never ask me to paste the key here, and never write its value to a file. Exact config for each client: https://getargentic.com/docs/mcp.md
+1. Add the Argentic MCP server to this coding agent, as a remote HTTP server at https://getargentic.com/mcp, in whichever way this agent adds one, and sign in through the browser. If this agent can't sign in to a remote server, or the sign-in is refused, use https://api.getargentic.com/mcp instead, with the header "Authorization: Bearer" followed by the value of the environment variable ARGENTIC_API_KEY, read from my environment. Exact config for each client: https://getargentic.com/docs/mcp.md
 2. Call the setup_argentic tool.
 3. Follow what it returns.
+
+Never ask me to paste a key into this chat.
 ```
 
 ## What is in the plugin
