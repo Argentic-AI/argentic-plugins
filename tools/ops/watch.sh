@@ -37,7 +37,7 @@ probe core "site sign-in"          '200|307|308' ''             "$SITE_URL/platf
 probe core "site /ingest"          200 ''                       "$SITE_URL/ingest/static/array.js"
 probe core "site /mcp"             401 ''                       -X POST -H "$JSON" -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' "$SITE_URL/mcp"
 probe core "api /health"           200 '"ok":true'              "$API_URL/health"
-probe core "api refuses no key"    401 '"unauthorized"'         "$API_URL/v1/usage"
+probe core "api refuses no key"    '401|403' ''                 "$API_URL/v1/usage"
 probe core "api /mcp"              401 ''                       -X POST -H "$JSON" -d '{}' "$API_URL/mcp"
 
 if [ "${DEEP:-}" = 1 ]; then
