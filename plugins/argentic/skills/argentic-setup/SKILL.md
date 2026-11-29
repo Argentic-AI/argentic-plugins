@@ -9,7 +9,7 @@ Order matters. Argentic is for the user's own app, so integrate the app first. T
 
 ## Step 1: integrate the user's app
 
-Use the `argentic-quickstart` skill. In short:
+If the `argentic` MCP is connected, call its `setup_argentic` tool first and follow what it returns: it is the current guide and it changes without this skill changing. If the tool is missing, use the `argentic-quickstart` skill. In short:
 
 1. Detect their stack and install the client.
 2. Send Argentic only the new events (a user message, a tool result). Argentic keeps the history and builds each prompt from it, so never resend the transcript.

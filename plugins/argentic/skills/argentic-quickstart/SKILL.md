@@ -23,6 +23,8 @@ Rules:
 
 ## Steps
 
+If the `argentic` MCP is connected, call its `setup_argentic` tool and follow it: it is kept current, and the table and steps below are the fallback when it is not there.
+
 1. Check the connection. If the `argentic` MCP is missing, failing, or says `unauthorized`, use `argentic-setup`. Call `get_account` to confirm. It costs nothing. Without the MCP the client still works with an API key, but you cannot create one from here.
 2. Detect the stack. Look for `package.json`, `pyproject.toml` or `requirements.txt`. Read the dependencies to find the framework.
 3. Pick the client and the matching example. Link the folder, then read it before you write anything:
