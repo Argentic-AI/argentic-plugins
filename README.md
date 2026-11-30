@@ -160,8 +160,8 @@ Never ask me to paste a key into this chat.
 - `argentic-status` skill: list your agents and which runs got cut off. Read only.
 - `argentic-fix` skill: find why a run stopped, then tell you what your app should do (resume it, or raise a limit with your say-so).
 - `argentic` MCP server, signed in with your Argentic account.
-  - Account tools: `get_account`, `list_api_keys`, `create_api_key`, `revoke_api_key`, `get_usage`, `set_budget`.
+  - Account tools: `get_account`, `list_api_keys`, `create_api_key`, `revoke_api_key`, `get_usage`, `set_spend_limit`.
   - Run tools, read only: `argentic_wakes`, `argentic_wake_get`, `argentic_replay`, and `get_run_links` where it is switched on. They run no model and spend nothing.
-  - `set_budget` needs an owner or admin. Other tools work as far as your role allows.
+  - `set_spend_limit` needs an owner or admin. Other tools work as far as your role allows.
 
 MIT licensed.

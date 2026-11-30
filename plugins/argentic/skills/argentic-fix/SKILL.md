@@ -21,7 +21,7 @@ This MCP cannot wake or resume an agent: the user's app does that over the REST 
 |---|---|---|
 | `interrupted` | The process died mid-run. | Resume. |
 | `queued` | Another call holds the agent. | Wait `retry_after` seconds and send again. A run that died holds the agent for up to two minutes. |
-| `spend_cap` or `budget_cap` | A spend limit stopped it. Work so far is kept. | Ask the user. If they agree, resume with a higher `max_usd`. For the organization budget, `set_budget` needs an owner or admin. |
+| `spend_cap` or `budget_cap` | A spend limit stopped it. Work so far is kept. | Ask the user. If they agree, resume with a higher `max_usd`. For the organization spend limit, `set_spend_limit` needs an owner or admin. |
 | `turn_cap` | It ran out of turns. | Resume with a higher `max_turns`. |
 | `time_cap` | It ran out of time. | Resume. It continues. |
 | `error`, `bad_model`, `model_key_rejected` | The model call failed or the provider refused. Nothing was spent. | Fix the model id or the key in the app, then resume. The reply says why. |
@@ -29,7 +29,7 @@ This MCP cannot wake or resume an agent: the user's app does that over the REST 
 
 ## Raising a cap
 
-A cap stopped the run. Ask the human whether to raise the budget with `set_budget`, then tell them to resume from their app. Never raise it on your own.
+A cap stopped the run. Ask the human whether to raise the spend limit with `set_spend_limit`, then tell them to resume from their app. Never raise it on your own.
 
 ## What resume does
 

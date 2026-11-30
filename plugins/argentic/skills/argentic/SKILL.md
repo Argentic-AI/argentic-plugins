@@ -11,7 +11,7 @@ Full reference: https://getargentic.com/docs
 
 ## The MCP tools
 
-One MCP, `argentic`, signed in with the user's Argentic account and an organization. It has account tools (`get_account`, `list_api_keys`, `create_api_key`, `revoke_api_key`, `get_usage`, `set_budget`) and these read-only agent tools, which map one to one onto the REST routes. The MCP cannot wake an agent or run a model: the user's app does that over the REST API (`POST /v1/agents/{agent}/wake`):
+One MCP, `argentic`, signed in with the user's Argentic account and an organization. It has account tools (`get_account`, `list_api_keys`, `create_api_key`, `revoke_api_key`, `get_usage`, `set_spend_limit`) and these read-only agent tools, which map one to one onto the REST routes. The MCP cannot wake an agent or run a model: the user's app does that over the REST API (`POST /v1/agents/{agent}/wake`):
 
 | tool | what it does | spends money |
 |---|---|---|
