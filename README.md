@@ -8,6 +8,68 @@ This repo holds only manifests, skills, MCP settings and small client adapters. 
 
 Start with the [prompt below](#ask-your-agent-to-do-it): your coding agent connects the MCP server, then wires Argentic into your agent's loop. There is one MCP, `https://getargentic.com/mcp`. You sign in with your Argentic account and pick an organization. Sign-in is CIMD only: there is no client ID or secret to get from Argentic and no API key to paste into the app. The MCP reads your agents' runs and proof and manages API keys, usage and budget. It cannot wake an agent, resume a run or run a model: your own app wakes your agents.
 
+## Results over multi-day shifts
+
+These are OpenHaulBench `longshift` runs. An agent works several simulated days in a small shop's back office: a 12-hour shift at 60 events an hour each day, with tools, noise and empty nights between. Questions on later days are about things it was told on earlier days, and a fixed program with no model in it grades every answer. The benchmark is hard, so these scores are not comparable with easy, self-graded recall tests that report near-perfect results.
+
+### 14-day run, accuracy by day
+
+Argentic engine 0.116.4, Claude Haiku 5.5, 200K-token window, seed 20261217, 2,989 questions. Whole run 0.83; lowest day 0.73; day 1 0.82, day 14 0.90. Full write-up: [https://getargentic.com/research/argentic-0-116-4-14-day-200k-window-nov29/](https://getargentic.com/research/argentic-0-116-4-14-day-200k-window-nov29/).
+
+| Day | Questions | Score |
+|---|---|---|
+| 1 | 663 | 0.82 |
+| 2 | 187 | 0.84 |
+| 3 | 187 | 0.87 |
+| 4 | 186 | 0.73 |
+| 5 | 174 | 0.82 |
+| 6 | 178 | 0.82 |
+| 7 | 183 | 0.78 |
+| 8 | 177 | 0.82 |
+| 9 | 176 | 0.77 |
+| 10 | 178 | 0.86 |
+| 11 | 174 | 0.87 |
+| 12 | 177 | 0.87 |
+| 13 | 173 | 0.87 |
+| 14 | 176 | 0.90 |
+
+Score by how long before the question the answer was told (same 14-day run):
+
+| Fact age | same day | 1 day | 2 days | 3-6 days | 7+ days |
+|---|---|---|---|---|---|
+| Questions | 1402 | 500 | 314 | 559 | 214 |
+| Score | 0.85 | 0.85 | 0.81 | 0.81 | 0.73 |
+
+Facts told seven or more days earlier scored lower than newer ones: 0.73 on 214 questions, from one run.
+
+### 5-day run, Argentic next to Letta
+
+Same shift for both, same model (Claude Haiku 5.5), same 200K-token window, seed 20261217, 1,401 questions. Argentic engine 0.116.4 against letta-code 0.34.67 at its stock compaction and memory. Full write-up: [https://getargentic.com/research/argentic-0-116-4-5-day-200k-window-nov28/](https://getargentic.com/research/argentic-0-116-4-5-day-200k-window-nov28/).
+
+| Score by day | Day 1 | Day 2 | Day 3 | Day 4 | Day 5 | Whole run |
+|---|---|---|---|---|---|---|
+| Argentic 0.116.4 | 0.88 | 0.83 | 0.84 | 0.83 | 0.88 | 0.86 |
+| Letta (letta-code 0.34.67) | 0.93 | 0.85 | 0.79 | 0.78 | not finished | not scored |
+
+| Score by fact age | Same day | 24-48 h | 48-72 h | 72-107 h |
+|---|---|---|---|---|
+| Questions | 963 | 214 | 112 | 112 |
+| Argentic 0.116.4 | 0.88 | 0.83 | 0.79 | 0.83 |
+| Letta (letta-code 0.34.67) | 0.89 | 0.76 | 0.58 | 0.46 |
+
+Letta scores higher than Argentic on days 1 and 2 and on same-day questions. Argentic scores higher on facts told one to four days earlier, for example 0.79 against 0.58 at 48-72 hours. Letta's run stopped at 94% of the shift, so it has no day 5 and no whole-run score.
+
+Claude Agent SDK with memory (claude-agent-sdk 0.3.329, file tools and auto memory) ran only the single 12-hour shift at a 100K-token window and scored 0.62 on 663 questions. Those are the same questions as day 1 of the 5-day run, where Argentic scored 0.88 at a 200K-token window, so the conditions differ.
+
+### Caveats
+
+- One run per entry. Identical Argentic runs on a five-day shift have differed by up to 0.09 pooled, so small gaps are noise.
+- Argentic wrote and runs OpenHaulBench and is also an entry. The grader is deterministic and every run's rows are published.
+- Seed 20261217 had been run 14 times through earlier Argentic engines before 0.116.4. A run on a fresh seed is not published yet.
+- Only Argentic ran the 14-day shift, so no rival has a 14-day score.
+- Argentic's lowest question kind is contradictions caught (0.02 on the 5-day run, 0.00 on the 14-day run).
+- Days 4, 7 and 9 of the 14-day run fell below 0.80.
+
 ## Try it
 
 To run your own agent, start with the [TypeScript client](adapters/typescript/README.md#use) or the [quickstart](https://getargentic.com/docs/quickstart/). You need an Argentic API key from https://getargentic.com/platform and a model key.
