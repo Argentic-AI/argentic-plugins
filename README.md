@@ -2,7 +2,7 @@
 
 [Argentic](https://getargentic.com/docs) is an engine that keeps long-running agents accurate for hours and days: the prompt stays bounded, and older facts stay usable. This repo has the skills and the optional connector that let your coding assistant integrate Argentic into your app, then manage your API keys and see usage.
 
-If your agent runs out of context and gets worse after many tokens, that is the problem the engine is for. [How it compares with Lossless Claw, Hindsight, Mem0 and Letta](https://getargentic.com/blog/my-agent-gets-worse-over-long-runs/), read from each one's own docs.
+On a 14-day simulated shift it scored 0.83 over the whole run, from 0.82 on day 1 to 0.90 on day 14, with the lowest day at 0.73. [Day-by-day results](#results-over-multi-day-shifts) are below, caveats included. If your agent gets worse after many tokens, that is the problem the engine is for. [How it compares with Lossless Claw, Hindsight, Mem0 and Letta](https://getargentic.com/blog/my-agent-gets-worse-over-long-runs/), read from each one's own docs.
 
 This repo holds only manifests, skills, MCP settings and small client adapters. The engine is not in it.
 
@@ -76,7 +76,7 @@ To run your own agent, start with the [TypeScript client](adapters/typescript/RE
 
 To test Argentic against a plain loop on a scripted scenario, use [`@argentic-ai/check`](check/README.md). It runs scripted scenarios (a shop shift, a coordinator day and longshift ship with it; you can add your own) on your own keys, scores both arms with code, and stops at a spend cap you set. It needs an Argentic key and a model key.
 
-`npx @argentic-ai/client demo` was removed in client 0.2.0. The kill-and-resume refund story still lives in [`examples/`](examples/).
+`npx @argentic-ai/client demo` was removed in client 0.2.0. Runnable refund-agent examples for each framework live in [`examples/`](examples/).
 
 ## Optional: the connector
 
@@ -154,11 +154,11 @@ Never ask me to paste a key into this chat.
 
 ## What is in the plugin
 
-- `argentic` skill: how to build on the API without wasting money or claiming features that do not exist.
+- `argentic` skill: how to build on the API and describe it accurately.
 - `argentic-setup` skill: connects the server, then follows its `setup_argentic` guide to integrate your app.
 - `argentic-quickstart` skill: add Argentic to your own project, with keys in `.env`, and run one small test call.
-- `argentic-status` skill: list your agents and which runs got cut off. Read only.
-- `argentic-fix` skill: find why a run stopped, then tell you what your app should do (resume it, or raise a limit with your say-so).
+- `argentic-status` skill: list your agents and their latest runs. Read only.
+- `argentic-fix` skill: find why a run stopped, then tell you what your app should do next.
 - `argentic` MCP server, signed in with your Argentic account.
   - Account tools: `get_account`, `list_api_keys`, `create_api_key`, `revoke_api_key`, `get_usage`, `set_spend_limit`.
   - Run tools, read only: `argentic_wakes`, `argentic_wake_get`, `argentic_replay`, and `get_run_links` where it is switched on. They run no model and spend nothing.

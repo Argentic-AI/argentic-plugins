@@ -1,6 +1,6 @@
 # Examples
 
-Argentic runs your agent's loop. You keep your framework's tool definitions and system prompt; Argentic calls the model, keeps the journal and hands each tool call back to your code as an action with a stable `seq`. Kill your agent mid-action and it resumes without repeating a finished action, and every run comes with proof of what ran.
+Argentic runs your agent's loop and keeps its context accurate over long runs. You keep your framework's tool definitions and system prompt; Argentic calls the model and hands each tool call back to your code as an action with a stable `seq`. These examples use a short refund task to show the handoff, and every run comes with proof of what ran.
 
 | Example | Framework | Language |
 |---|---|---|
