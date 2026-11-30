@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "argentic",
   "version": "0.3.3",
-  "description": "Argentic is an engine that keeps AI agents right for hours while prompt size is bounded. One read-only MCP server: it reads your agents' runs and proof and manages API keys, usage and budget. It never wakes an agent or runs a model.",
+  "description": "Argentic is an engine that keeps AI agents right for hours while prompt size is bounded. One read-only MCP server: it reads your agents' runs and proof and manages API keys and shows usage. It never wakes an agent or runs a model.",
   "author": { "name": "Argentic", "url": "https://getargentic.com" },
   "homepage": "https://getargentic.com/docs",
   "license": "MIT",
