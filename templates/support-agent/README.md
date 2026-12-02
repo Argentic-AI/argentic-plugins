@@ -1,6 +1,6 @@
-# Support agent you can kill mid-run
+# Support agent on Argentic
 
-A Next.js support agent that reads a ticket, looks up the order and sends one email. Press **Kill** while it works, then **Resume**. The agent carries on from where it stopped and the sandbox inbox still shows one email. A **Proof of what ran** panel re-checks the run against Argentic's journal.
+A Next.js support agent that reads a ticket, looks up the order and sends one email. Argentic runs the loop and keeps the agent's context accurate over long runs. The page has **Kill** and **Resume** buttons so you can check your handlers are safe to repeat: the sandbox inbox still shows one email. A **Proof of what ran** panel re-checks the run against Argentic's journal.
 
 It is built on the [Vercel AI SDK](https://ai-sdk.dev): the two tools are ordinary `tool()` objects. [Argentic](https://getargentic.com/docs) runs the agent loop, journals every step and hands each tool call back to your code as an action with a stable key.
 
@@ -70,6 +70,6 @@ The page is public and every visitor can start a run, which spends your Argentic
 
 - The free beta allows 30 requests a minute, 20 turns and 10 minutes per call. Some providers rate limit; if a run stops with `provider_rate_limited`, wait half a minute and press Resume.
 - The sandbox inbox is not an email service. Nothing leaves the app.
-- This template shows crash recovery and proof of what ran. It does not show the agent's memory.
+- This template shows the handoff and proof of what ran. It is a short task, so it does not show accuracy over days; the [research](https://getargentic.com/research) does.
 
 [Argentic docs](https://getargentic.com/docs) · [AI SDK guide](https://getargentic.com/docs/frameworks/ai-sdk) · MIT
