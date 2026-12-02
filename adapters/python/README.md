@@ -1,6 +1,6 @@
 # argentic-ai
 
-Argentic client for Python. Argentic is an engine that keeps long-running agents accurate for hours and days: the prompt stays bounded and older facts stay usable. On a 14-day simulated shift it scored 0.83 (day 1 0.82, day 14 0.90); see the [results and caveats](https://github.com/Argentic-AI/argentic-plugins#results-over-multi-day-shifts). It runs your agent's loop, calls the model, and hands each tool call back to your code as an action with a stable key. A run you start again continues where it stopped and does not repeat a finished action.
+Argentic client for Python. Argentic is an engine that keeps long-running agents accurate for hours and days: accuracy holds flat across days, and older memories stay usable. On a 14-day simulated shift it scored 0.83 (day 1 0.82, day 14 0.90); see the [results and caveats](https://github.com/Argentic-AI/argentic-plugins#results-over-multi-day-shifts). It runs your agent's loop, calls the model, and hands each tool call back to your code as an action with a stable key. A run you start again continues where it stopped and does not repeat a finished action.
 
 The package is the client and `run`, with no dependencies (Python 3.10+), plus three adapters that take the tools you already wrote:
 

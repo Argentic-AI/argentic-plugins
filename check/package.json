@@ -1,7 +1,7 @@
 {
   "name": "@argentic-ai/check",
   "version": "0.2.0",
-  "description": "Run scripted agent scenarios yourself, with your own keys and a hard spend cap: a plain loop against Argentic on the same script, scored by code. Ships a shop shift, a coordinator day and longshift; add your own suite.",
+  "description": "Run scripted agent scenarios yourself, with your own keys: a plain loop against Argentic on the same script, scored by code. Ships a shop shift, a coordinator day and longshift; add your own suite.",
   "license": "MIT",
   "type": "module",
   "engines": { "node": ">=22" },

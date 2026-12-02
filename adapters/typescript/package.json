@@ -1,7 +1,7 @@
 {
   "name": "@argentic-ai/client",
   "version": "0.10.0",
-  "description": "Argentic client for TypeScript. Argentic is an engine that keeps AI agents right for hours while prompt size is bounded. Adapters for the Vercel AI SDK and Mastra.",
+  "description": "Argentic client for TypeScript. Argentic is an engine that keeps long-running agents accurate for hours and days. Adapters for the Vercel AI SDK and Mastra.",
   "license": "MIT",
   "type": "module",
   "engines": { "node": ">=22" },

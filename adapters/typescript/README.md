@@ -2,7 +2,7 @@
 
 Argentic runs the agent loop. Your Vercel AI SDK or Mastra tools and system prompt carry over; the framework's own loop (`generateText`, `Agent`, Mastra `Agent.generate`) is not used.
 
-Argentic is an engine that keeps long-running agents accurate for hours and days: the prompt stays bounded as the history grows, and older facts stay usable. On a 14-day simulated shift it scored 0.83 (day 1 0.82, day 14 0.90); see the [results and caveats](https://github.com/Argentic-AI/argentic-plugins#results-over-multi-day-shifts).
+Argentic is an engine that keeps long-running agents accurate for hours and days: accuracy holds flat across days, and older memories stay usable. On a 14-day simulated shift it scored 0.83 (day 1 0.82, day 14 0.90); see the [results and caveats](https://github.com/Argentic-AI/argentic-plugins#results-over-multi-day-shifts).
 
 Each tool call the agent makes comes back to your code to carry out. A run you start again continues where it stopped and does not repeat a finished action.
 

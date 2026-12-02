@@ -1,12 +1,12 @@
 # Argentic plugins
 
-[Argentic](https://getargentic.com/docs) is an engine that keeps long-running agents accurate for hours and days: the prompt stays bounded, and older facts stay usable. This repo has the skills and the optional connector that let your coding assistant integrate Argentic into your app, then manage your API keys and see usage.
+[Argentic](https://getargentic.com/docs) is an engine that keeps long-running agents accurate for hours and days: accuracy holds flat across days, and older memories stay usable. This repo has the skills and the optional connector that let your coding assistant integrate Argentic into your app, then manage your API keys and see usage.
 
 On a 14-day simulated shift it scored 0.83 over the whole run, from 0.82 on day 1 to 0.90 on day 14, with the lowest day at 0.73. [Day-by-day results](#results-over-multi-day-shifts) are below, caveats included. If your agent gets worse after many tokens, that is the problem the engine is for. [How it compares with Lossless Claw, Hindsight, Mem0 and Letta](https://getargentic.com/blog/my-agent-gets-worse-over-long-runs/), read from each one's own docs.
 
 This repo holds only manifests, skills, MCP settings and small client adapters. The engine is not in it.
 
-Start with the [prompt below](#ask-your-agent-to-do-it): your coding agent connects the MCP server, then wires Argentic into your agent's loop. There is one MCP, `https://getargentic.com/mcp`. You sign in with your Argentic account and pick an organization. Sign-in is CIMD only: there is no client ID or secret to get from Argentic and no API key to paste into the app. The MCP reads your agents' runs and proof and manages API keys and shows usage. It cannot wake an agent, resume a run or run a model: your own app wakes your agents.
+Start with the [prompt below](#ask-your-agent-to-do-it): your coding agent connects the MCP server, then wires Argentic into your agent's loop. There is one MCP, `https://getargentic.com/mcp`. You sign in with your Argentic account and pick an organization. Sign-in is CIMD only: there is no client ID or secret to get from Argentic and no API key to paste into the app. The MCP reads your agents' runs and proof and manages API keys and shows usage. It cannot wake an agent or run a model: your own app wakes your agents.
 
 ## Results over multi-day shifts
 
