@@ -1,6 +1,6 @@
 # Argentic + Vercel AI SDK: refund demo
 
-Argentic runs the loop. Your AI SDK `tool()` definitions carry over. Kill the process mid-run, start it again, and it resumes without repeating a finished action. The run keeps proof of what ran.
+Argentic runs the loop and keeps the agent's context accurate over long runs. Your AI SDK `tool()` definitions carry over. This example moves a small refund task onto Argentic, then checks that your handlers are safe to run twice and opens the proof of what ran.
 
 The agent refunds an order, emails the customer, and closes the ticket. Each tool writes a line to `outbox.jsonl` so you can see that nothing happened twice.
 
@@ -39,7 +39,7 @@ cd argentic-plugins/examples/ai-sdk
    npm install
    ```
 
-5. Run once and crash after the first action (the refund):
+5. Run once and stop it after the first action (the refund):
 
    ```bash
    ARGENTIC_CRASH_AFTER=1 npm start
@@ -47,7 +47,7 @@ cd argentic-plugins/examples/ai-sdk
 
    fish: `env ARGENTIC_CRASH_AFTER=1 npm start`
 
-6. Run again, same command without the variable:
+6. Run again, same command without the variable, to confirm the handlers are safe to repeat:
 
    ```bash
    npm start
@@ -55,7 +55,7 @@ cd argentic-plugins/examples/ai-sdk
 
    You will see a line like `skip seq 7 refund_order: already done before` (your number may differ), then the email and ticket steps, then a one-line summary. The script also replays each wake and prints the outbox counts: one line per tool.
 
-7. Open the link the second run prints (`https://getargentic.com/platform/runs/<agent>/<run>/`). It is the run that crashed, in your dashboard. Under **Proof of what ran**, press **Check**: it rebuilds every prompt from the journal and compares it with what the model was sent. **Re-run** does the same for the engine's own decisions. Both are free.
+7. Open the link the second run prints (`https://getargentic.com/platform/runs/<agent>/<run>/`). It is the run from step 5, in your dashboard. Under **Proof of what ran**, press **Check**: it rebuilds every prompt from the journal and compares it with what the model was sent. **Re-run** does the same for the engine's own decisions. Both are free.
 
 Use `npm start -- --fresh` to start over with a new agent.
 

@@ -1,6 +1,6 @@
 # Pydantic AI refund demo
 
-A small support agent with three Pydantic AI tool functions (plain functions, with `RunContext` where they need the call id): refund an order, email the customer, close the ticket. Argentic runs the agent loop. The run is stopped on purpose after the refund, then started again to show it resumes without repeating a finished action.
+A small support agent with three Pydantic AI tool functions (plain functions, with `RunContext` where they need the call id): refund an order, email the customer, close the ticket. Argentic runs the agent loop and keeps its context accurate over long runs. This example moves the task onto Argentic, stops it once after the refund, and runs it again to check the handlers are safe to repeat.
 
 You need Python 3.10+. About 10 minutes.
 
@@ -55,7 +55,7 @@ Use `python refund.py --fresh` to start over with a new agent.
 
 ## 4. See the proof of what ran
 
-Open https://getargentic.com/platform, go to **Runs**, pick the agent named in the output and open its oldest run (the one that crashed, at the bottom of the list). Under **Proof of what ran**, press **Check**: it rebuilds every prompt from the journal and compares it with what the model was sent. **Re-run** does the same for the engine's own decisions. Both are free.
+Open https://getargentic.com/platform, go to **Runs**, pick the agent named in the output and open its oldest run (the first one, at the bottom of the list). Under **Proof of what ran**, press **Check**: it rebuilds every prompt from the journal and compares it with what the model was sent. **Re-run** does the same for the engine's own decisions. Both are free.
 
 ## Tests
 
