@@ -1,4 +1,4 @@
-"""Offline test: crash after the first action, rerun, nothing finished repeats.
+"""Offline test: run, rerun, nothing finished repeats.
 
 Uses an in-process fake Argentic server. Run: python -m unittest -v
 """
@@ -93,13 +93,6 @@ def serve(fake):
     return server
 
 
-class Crash(Exception):
-    """Stands in for SIGKILL in tests."""
-
-
-def raise_crash():
-    raise Crash()
-
 
 class RefundTest(unittest.TestCase):
     def setUp(self):
@@ -119,22 +112,13 @@ class RefundTest(unittest.TestCase):
     def run_once(self, **kw):
         return refund.run(self.client, self.tmp.name, self.model, log=lambda s: None, **kw)
 
-    def test_crash_then_resume_runs_each_tool_once(self):
-        with self.assertRaises(Crash):
-            self.run_once(crash_after=1, crash=raise_crash)
-        self.assertEqual(refund.outbox_counts(os.path.join(self.tmp.name, "outbox.jsonl")),
-                         {"refund_order": 1, "send_email": 0, "close_ticket": 0})
-
+    def test_run_executes_each_tool_once(self):
         result, counts = self.run_once()
         self.assertEqual(counts, {"refund_order": 1, "send_email": 1, "close_ticket": 1})
         self.assertEqual(result.reply, "Refunded, emailed and closed.")
         self.assertEqual(result.status, "done")
         self.assertEqual(result.wakes, ["wk_0", "wk_1", "wk_2", "wk_3"])
 
-        # step 0 was sent again with the same key, and Argentic answered from its stored copy
-        key0 = [k for k in self.fake.keys_seen if k.endswith(".0")]
-        self.assertGreaterEqual(len(key0), 2)
-        self.assertEqual(len(set(key0)), 1)
         # the later message is built from the ledger
         self.assertIn("refunded $42", self.fake.messages[1])
 

@@ -1,5 +1,4 @@
 // Refund demo with no framework: plain tools (a JSON schema and a handler) carry out the actions Argentic asks for.
-// Run once with ARGENTIC_CRASH_AFTER=1 to die after the refund, then run again.
 import { appendFileSync, existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
 import { Argentic, hintFor, modelFromEnv, run, type Tool } from '../../adapters/typescript/argentic.ts'
@@ -80,7 +79,6 @@ async function main() {
   console.log(`agent ${agent}, run ${runId}`)
 
   const client = new Argentic({ apiKey, modelKey })
-  const crash = Number(process.env.ARGENTIC_CRASH_AFTER) || undefined
   const out = await run({
     client,
     agent,
@@ -90,7 +88,6 @@ async function main() {
     tools: makeTools(outbox),
     ledgerPath,
     model: modelFromEnv(),
-    crashAfterActions: crash,
   })
   console.log(`\nreply: ${out.reply}`)
   console.log(`status ${out.status}, ${out.steps} steps, spent $${out.spentUsd}`)
@@ -101,7 +98,6 @@ async function main() {
     console.log(`replay ${wake}: ${r.turns.length} turn${r.turns.length === 1 ? "" : "s"}, ${verdict}`)
   }
   const dash = (process.env.ARGENTIC_DASHBOARD_URL ?? 'https://getargentic.com').replace(/\/+$/, '')
-  // the first wake is the run that was cut off: a rerun gets its stored answer back under the same id
   if (out.wakes[0]) console.log(`\nSee every step, then press Check under Proof of what ran: ${dash}/platform/runs/${agent}/${out.wakes[0]}/`)
   console.log('\noutbox lines per tool (expect 1 each):')
   for (const [name, n] of Object.entries(outboxCounts(outbox))) console.log(`  ${name}: ${n}`)

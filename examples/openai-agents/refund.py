@@ -1,7 +1,4 @@
 """Refund demo: Argentic runs the loop, OpenAI Agents SDK @function_tool functions are the tools.
-
-Run once with ARGENTIC_CRASH_AFTER=1 (the process dies after the refund), then
-run again: it skips the refund and finishes the rest.
 """
 import json
 import os
@@ -16,7 +13,7 @@ sys.path.insert(0, os.path.join(HERE, "..", "..", "adapters", "python"))
 from agents import Agent, function_tool  # noqa: E402
 from agents.tool_context import ToolContext  # noqa: E402
 
-from argentic_ai import Argentic, hint_for, model_from_env, run, summarize_replay  # noqa: E402
+from argentic_ai import Argentic, hint_for, model_from_env, run as run_agent, summarize_replay  # noqa: E402
 from argentic_ai.openai_agents import from_openai_agents_tools, instructions  # noqa: E402
 
 TASK = ("Order 1182 (ticket T-77, customer dana@example.com) arrived broken. Refund the $42 order, "
@@ -29,7 +26,7 @@ TOOL_NAMES = ("refund_order", "send_email", "close_ticket")
 def make_agent(outbox_path):
     """An OpenAI Agents SDK Agent. Each side effect is appended to the outbox file, once per tool call id."""
     def record(ctx, tool_name, **fields):
-        key = ctx.tool_call_id  # "<agent>:<seq>", stable across a resume
+        key = ctx.tool_call_id  # "<agent>:<seq>", stable for each action
         if os.path.exists(outbox_path):
             with open(outbox_path) as f:
                 if any(line.strip() and json.loads(line)["key"] == key for line in f):
@@ -80,7 +77,7 @@ def outbox_counts(path):
     return counts
 
 
-def run(client, workdir, model, fresh=False, crash_after=None, crash=None, log=print):
+def run(client, workdir, model, fresh=False, log=print):
     state_path = os.path.join(workdir, ".argentic-refund-state.json")
     ledger_path = os.path.join(workdir, ".argentic-refund-ledger.json")
     outbox_path = os.path.join(workdir, "outbox.jsonl")
@@ -92,11 +89,10 @@ def run(client, workdir, model, fresh=False, crash_after=None, crash=None, log=p
     log(f"agent {state['agent']}, run {state['run_id']}")
 
     agent = make_agent(outbox_path)
-    extra = {"crash": crash} if crash else {}
-    result = run(
+    result = run_agent(
         client, agent=state["agent"], run_id=state["run_id"], task=TASK, system=instructions(agent),
         tools=from_openai_agents_tools(agent.tools),
-        ledger_path=ledger_path, model=model, crash_after_actions=crash_after, log=log, **extra,
+        ledger_path=ledger_path, model=model, log=log,
     )
     log(f"reply: {result.reply}")
     for wake_id in result.wakes:
@@ -111,11 +107,10 @@ def run(client, workdir, model, fresh=False, crash_after=None, crash=None, log=p
 
 
 def main():
-    crash_after = int(os.environ.get("ARGENTIC_CRASH_AFTER", "0")) or None
     client = Argentic()
     if not client.api_key or not client.model_key:
         sys.exit("Set ARGENTIC_API_KEY and MODEL_KEY first (see README.md).")
-    run(client, os.getcwd(), model_from_env(), fresh="--fresh" in sys.argv, crash_after=crash_after)
+    run(client, os.getcwd(), model_from_env(), fresh="--fresh" in sys.argv)
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
 # LangChain refund demo
 
-A small support agent with three LangChain `@tool` functions: refund an order, email the customer, close the ticket. Argentic runs the agent loop and keeps its context accurate over long runs. This example moves the task onto Argentic, stops it once after the refund, and runs it again to check the handlers are safe to repeat.
+A small support agent with three LangChain `@tool` functions: refund an order, email the customer, close the ticket. Argentic runs the agent loop and keeps its context accurate over long runs. This example moves the task onto Argentic and opens the proof of what ran.
 
 You need Python 3.10+. About 10 minutes.
 
@@ -40,22 +40,19 @@ python3 -m venv .venv; and source .venv/bin/activate.fish
 pip install -r requirements.txt
 ```
 
-## 3. Run, stop, run again (a safety check for your handlers)
+## 3. Run it
 
 ```
-ARGENTIC_CRASH_AFTER=1 python refund.py
 python refund.py
 ```
 
-In fish, use `env ARGENTIC_CRASH_AFTER=1 python refund.py` for the first command.
-
-The first run stops itself right after the refund. The second prints `skip seq 7 refund_order: already done before` (your number may differ), sends the email, closes the ticket and finishes. It then re-checks each wake with `replay` and prints how many outbox lines each tool wrote (1 each).
+It refunds the order, sends the email, closes the ticket and finishes. It then re-checks each wake with `replay` and prints how many outbox lines each tool wrote (1 each).
 
 Use `python refund.py --fresh` to start over with a new agent.
 
 ## 4. See the proof of what ran
 
-Open the link the second run prints (`https://getargentic.com/platform/runs/<agent>/<run>/`). It is the first run, in your dashboard. Under **Proof of what ran**, press **Check**: it rebuilds every prompt from the journal and compares it with what the model was sent. **Re-run** does the same for the engine's own decisions. Both are free.
+Open the link the run prints (`https://getargentic.com/platform/runs/<agent>/<run>/`). It is the run, in your dashboard. Under **Proof of what ran**, press **Check**: it rebuilds every prompt from the journal and compares it with what the model was sent. **Re-run** does the same for the engine's own decisions. Both are free.
 
 ## Tests
 
@@ -67,4 +64,4 @@ python -m unittest -v
 
 ## Notes
 
-Side effects land in `./outbox.jsonl`, so you can see for yourself that nothing finished ran twice. This is at-least-once: an action cut off while it was running runs again on resume, so real handlers should be safe to repeat.
+Side effects land in `./outbox.jsonl`, so you can see for yourself that nothing finished ran twice. This is at-least-once: an action cut off while it was running can run again, so real handlers should be safe to repeat.
