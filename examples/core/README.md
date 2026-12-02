@@ -1,6 +1,6 @@
 # Argentic with no framework: refund demo
 
-Argentic runs the loop and keeps the agent's context accurate over long runs. Your tools are plain objects: a name, a description, a JSON schema and a handler. This example moves a small refund task onto Argentic, then checks that your handlers are safe to run twice and opens the proof of what ran.
+Argentic runs the loop and keeps the agent's context accurate over long runs. Your tools are plain objects: a name, a description, a JSON schema and a handler. This example moves a small refund task onto Argentic and opens the proof of what ran.
 
 The agent refunds an order, emails the customer, and closes the ticket. Each tool writes a line to `outbox.jsonl` so you can see that nothing happened twice.
 
@@ -39,25 +39,15 @@ cd argentic-plugins/examples/core
    npm install
    ```
 
-5. Run once and stop it after the first action (the refund):
-
-   ```bash
-   ARGENTIC_CRASH_AFTER=1 npm start
-   ```
-
-   The process stops itself after the refund, so the command ends with an error (exit code 137 in most shells). That is expected: the second run checks your handlers against that cut-off.
-
-   fish: `env ARGENTIC_CRASH_AFTER=1 npm start`
-
-6. Run again, same command without the variable, to confirm the handlers are safe to repeat:
+5. Run it:
 
    ```bash
    npm start
    ```
 
-   You will see `skip seq 7 refund_order: already done before` (your number may differ), then the email and ticket steps, then a one-line summary. The script also replays each wake and prints the outbox counts: one line per tool.
+   You will see the refund, email and ticket steps, then a one-line summary. The script also replays each wake and prints the outbox counts: one line per tool.
 
-7. Open the link the second run prints (`https://getargentic.com/platform/runs/<agent>/<wake id>/`). It is the run from step 5, in your dashboard. Under **Proof of what ran**, press **Check**: it rebuilds every prompt from the journal and compares it with what the model was sent. **Re-run** does the same for the engine's own decisions. Both are free.
+6. Open the link the run prints (`https://getargentic.com/platform/runs/<agent>/<run>/`). It is the run, in your dashboard. Under **Proof of what ran**, press **Check**: it compares each turn's recorded prompt with what the model was sent. **Re-run** does the same for the engine's own decisions. Both are free.
 
 Use `npm start -- --fresh` to start over with a new agent.
 
@@ -66,11 +56,10 @@ Use `npm start -- --fresh` to start over with a new agent.
 [`refund.py`](refund.py) is the Python version, with the same three tools, the same outbox and the same replay and proof steps. It needs only Python 3.10+ and the same two keys; it imports the client from `../../adapters/python`, so there is nothing to install.
 
 ```bash
-ARGENTIC_CRASH_AFTER=1 python3 refund.py   # stops after the refund
-python3 refund.py                          # finishes the rest
+python3 refund.py
 ```
 
-fish: `env ARGENTIC_CRASH_AFTER=1 python3 refund.py`. `python3 -m unittest -v` runs its offline test.
+`python3 -m unittest -v` runs its offline test.
 
 ## Your own tools
 
@@ -93,8 +82,8 @@ Pass them to `run` with an `agent` and a `runId` you keep the same across restar
 npm test
 ```
 
-Runs offline against an in-process fake server: a crash after the first action, a rerun, each tool executed once, stored answers reused for the replayed step. It also covers a 409 and a 503 along the way.
+Runs offline against an in-process fake server: each tool executed once, a rerun that repeats nothing, and the replay check. It also covers a 409 and a 503 along the way.
 
 ## Honest limit
 
-Delivery is at-least-once. If the process dies while an action is running, before its result is saved to the local ledger, that action runs again on resume. The tools here dedupe on `idempotencyKey` (`agent:seq`), which is stable for each action. Do the same in your own handlers.
+Delivery is at-least-once. If the process is interrupted while an action is running, before its result is saved to the local ledger, that action can run again. The tools here dedupe on `idempotencyKey` (`agent:seq`), which is stable for each action. Do the same in your own handlers.
