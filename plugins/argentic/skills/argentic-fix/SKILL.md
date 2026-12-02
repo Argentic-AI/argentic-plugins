@@ -1,6 +1,6 @@
 ---
 name: argentic-fix
-description: Use when an Argentic run stopped or the user asks why ("why did my run stop", "resume it", "it hit a cap"). Finds the cause from the wake and its replay check and proposes a fix. Resuming is done by the user's app.
+description: Use when an Argentic run stopped or the user asks why ("why did my run stop", "it ended early", "it hit a limit"). Finds the cause from the wake and its replay check and proposes a fix. The user's app restarts a run, not this skill.
 ---
 
 # Fix a run that stopped

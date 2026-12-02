@@ -1,11 +1,11 @@
 ---
 name: argentic
-description: Use when building, testing or debugging something that runs agents on the Argentic Engine API (wake an agent, read its memory, declare its tools, scheduled wakes, spend limits), or when argentic_* MCP tools are available.
+description: Use when building, testing or debugging something that runs agents on the Argentic Engine API (wake an agent, read its memory, declare its tools, scheduled wakes), or when argentic_* MCP tools are available.
 ---
 
 # Building on Argentic
 
-Argentic is the engine that runs the agent you built for hours, on a model you choose and your own model key. It manages the agent's context for you, so the prompt stays bounded and the agent keeps its memory between calls. Resuming a run that was cut off is one supporting feature, not what Argentic is for; don't describe it to the user as a durable-execution or crash-recovery product. You send a message to an agent id. You get a reply back, plus what it did and what it cost.
+Argentic is the engine that runs the agent you built for hours, on a model you choose and your own model key. It manages the agent's context for you, so it stays accurate for hours and days and older memories stay usable. Don't describe Argentic to the user as a durable-execution or crash-recovery product. You send a message to an agent id. You get a reply back, plus what the agent did.
 
 Full reference: https://getargentic.com/docs
 
